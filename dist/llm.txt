@@ -9,7 +9,7 @@ The site is a single page (index.html) with hash routes: #projects, #experience,
 - Student at UC Berkeley studying computer science; engineer on the side.
 - Likes teaching, helping people, exploring new cultures, building apps, and drinking coffee.
 - Music: Dutch pop, French pop, Caribbean reggae, British rap, reggaeton.
-- Goals: work in tech, start a clothing brand, learn to surf, and run a coffee shop by the waves of Curaçao.
+- Goals: work in tech while also exploring the world as a National Geographic Explorer.
 
 ## Projects
 
