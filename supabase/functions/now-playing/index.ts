@@ -9,6 +9,8 @@
  *   supabase functions deploy now-playing --no-verify-jwt --project-ref calzhhohetkgoiqfdvjb
  */
 
+import { clean, cleanOr } from './clean.ts';
+
 // Add the portfolio's real domain here once it is live.
 const ALLOWED_ORIGINS = new Set([
   'http://localhost:8000',
@@ -61,12 +63,16 @@ type SpotifyTrack = {
   duration_ms: number;
 };
 
+function artistNames(track: SpotifyTrack): string {
+  return track.artists.map((a) => clean(a.name)).filter(Boolean).join(', ');
+}
+
 function shape(track: SpotifyTrack) {
   const images = [...track.album.images].sort((a, b) => a.width - b.width);
   return {
-    title: track.name,
-    artist: track.artists.map((a) => a.name).join(', '),
-    album: track.album.name,
+    title: cleanOr(track.name, 'Untitled'),
+    artist: artistNames(track),
+    album: clean(track.album.name),
     art: (images.find((i) => i.width >= 300) ?? images.at(-1))?.url ?? null,
     url: track.external_urls.spotify,
     duration_ms: track.duration_ms,
@@ -89,7 +95,7 @@ async function topTracks(auth: Record<string, string>) {
   const res = await fetch('https://api.spotify.com/v1/me/top/tracks?time_range=short_term&limit=3', { headers: auth });
   if (!res.ok) return null;
   const items = ((await res.json()).items ?? []) as SpotifyTrack[];
-  return items.map((t) => ({ title: t.name, artist: t.artists.map((a) => a.name).join(', '), url: t.external_urls.spotify }));
+  return items.map((t) => ({ title: cleanOr(t.name, 'Untitled'), artist: artistNames(t), url: t.external_urls.spotify }));
 }
 
 Deno.serve(async (req) => {
