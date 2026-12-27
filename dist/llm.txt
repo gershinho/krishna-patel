@@ -2,7 +2,7 @@
 
 > Personal site of Krishna Patel: a computer science student at UC Berkeley and an engineer on the side. Builds apps, teaches, and loves coffee, music, and exploring new cultures. Contact: kpatel6607@gmail.com
 
-The site is a single page (index.html) with hash routes: #projects, #experience, #talks, #coffee, #recognition.
+The site is a single page (index.html) with path routes: /projects, /experience, /talks, /coffee, /recognition.
 
 ## About
 

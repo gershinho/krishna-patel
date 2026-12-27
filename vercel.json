@@ -1,4 +1,25 @@
 {
   "buildCommand": null,
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/experience/united-nations",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*LinkedInBot.*"
+        }
+      ],
+      "destination": "/atio-card.html"
+    },
+    {
+      "source": "/:section(projects|experience|talks|coffee|recognition)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:section(projects|experience|talks|coffee|recognition)/:item",
+      "destination": "/index.html"
+    }
+  ]
 }
